@@ -28,8 +28,8 @@ export function ConsentPage() {
     },
   });
   if (profile?.consent_given) return <Navigate to={afterAuth || '/app/applications'} replace />;
-  return <section className="auth-page"><Card className="auth-card auth-card--wide"><span className="eyebrow">ПЕРВЫЙ ВХОД</span><h1>Согласие на обработку данных</h1><p>Для подачи и сопровождения заявки системе необходимо хранить ФИО, корпоративную почту, контакт и сведения о заказе.</p>
-    <label className="consent-box"><input type="checkbox" checked={checked} onChange={(event) => setChecked(event.target.checked)} /><span>Я даю согласие на обработку персональных данных для работы сервиса 3D-печати.</span></label>
+  return <section className="auth-page"><Card className="auth-card auth-card--wide"><h1>Согласие на обработку данных</h1>
+    <label className="consent-box"><input type="checkbox" checked={checked} onChange={(event) => setChecked(event.target.checked)} /><span>Я даю согласие на обработку персональных данных, указанных в настоящей электронной форме, в соответствии с Положением об обработке персональных данных НИУ ВШЭ <a href="https://www.hse.ru/data_protection_regulation" target="_blank" rel="noreferrer">https://www.hse.ru/data_protection_regulation</a>. Предоставляя свои персональные данные, принимаю условия этого Положения, подтверждаю, что они относятся ко мне, являются точными и актуальными, тем самым свободно, своей волей и в своем интересе распоряжаюсь ими, и выражаю свое согласие на их обработку в соответствии с пунктом 3.7 Положения об обработке персональных данных НИУ ВШЭ <a href="https://www.hse.ru/data_protection_regulation" target="_blank" rel="noreferrer">https://www.hse.ru/data_protection_regulation</a></span></label>
     {consent.isError ? <Alert>{getErrorMessage(consent.error)}</Alert> : null}
     <Button size="lg" disabled={!checked} loading={consent.isPending} onClick={() => consent.mutate()}>Подтвердить согласие</Button>
   </Card></section>;

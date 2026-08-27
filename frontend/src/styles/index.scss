@@ -120,6 +120,9 @@ p { line-height: 1.65; }
 .otp-input { text-align: center; font-size: 28px !important; letter-spacing: .3em; font-weight: 800; }
 .consent-box { display: flex; align-items: flex-start; gap: 12px; padding: 18px; border: 1px solid var(--line); background: var(--surface-soft); text-align: left; margin: 22px 0; font-size: 13px; line-height: 1.6; }
 .consent-box input { margin-top: 4px; }
+.consent-box a { padding: 1px 3px; border-radius: 3px; background: #f8e5d8; color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; transition: background .15s ease, color .15s ease; }
+.consent-box a:hover { background: #f1cdb4; color: #8e3f10; }
+.consent-box a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .form-card { padding: 30px; }
 .form-stack { display: flex; flex-direction: column; gap: 18px; }
